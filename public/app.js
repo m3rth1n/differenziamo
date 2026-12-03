@@ -159,7 +159,7 @@ function setDocs(list){const m=new Map();list.forEach(d=>m.set(d.id,d));docs=[..
 function route(){
   const v=['calendario','comuni'].includes(location.hash.slice(1))?location.hash.slice(1):'calendario';
   $('#v-calendario').hidden=$('#v-calendario2').hidden=v!=='calendario';$('#v-comuni').hidden=v!=='comuni';
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+  $('#indietro').hidden=!cur;
   if(v==='comuni')apriComuni();
 }
 addEventListener('hashchange',route);route();renderCal();renderPick();

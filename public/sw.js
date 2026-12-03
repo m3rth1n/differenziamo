@@ -1,5 +1,5 @@
 // Service worker: rende l'app installabile e utilizzabile anche senza rete.
-const CACHE='differenziamo-v8';
+const CACHE='differenziamo-v9';
 const SHELL=['./','index.html','app.js','calendari.json','comuni-italia.json','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
