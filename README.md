@@ -3,6 +3,11 @@
 Il calendario della raccolta differenziata del tuo comune: cosa esporre stasera,
 i prossimi ritiri e i prossimi 14 giorni. Si installa sul telefono come un'app.
 
+App: https://differenziamo.netlify.app
+
+**Scaricare il progetto:** in alto su GitHub premi **Code → Download ZIP**, estrai la cartella e
+avvia `avvia-locale.bat` (Windows, serve Python), oppure apri la cartella `public` con qualsiasi server web.
+
 ## Com'è fatta
 
 È un sito statico, senza server e senza AI:
@@ -17,8 +22,8 @@ netlify.toml                 configurazione per Netlify
 
 ## Lavorare sul PC (senza consumare crediti)
 
-Su Netlify le build sono **ferme** (Build settings → Build status: Stopped): le modifiche su GitHub
-non vengono pubblicate e non consumano crediti.
+Il progetto Netlify **non è collegato** a GitHub: le modifiche su GitHub non vengono pubblicate
+e non consumano crediti. Si pubblica solo a mano, quando si decide.
 
 1. Scarica il progetto con **GitHub Desktop** (Clone repository → `m3rth1n/differenziamo`); con **Pull** prendi gli aggiornamenti.
 2. Doppio clic su **`avvia-locale.bat`**: si apre l'app su http://localhost:8000 (serve Python installato).
@@ -26,8 +31,9 @@ non vengono pubblicate e non consumano crediti.
 
 In locale non funzionano l'installazione come app (serve https) e l'invio delle foto (passa da Netlify Forms).
 
-**Per pubblicare una versione:** Netlify → Project configuration → Build settings → Configure →
-**Active builds** → Save, poi Deploys → **Trigger deploy** (15 crediti). Dopo, rimetti **Stopped builds**.
+**Per pubblicare una versione:** su Netlify apri il progetto → **Deploys** e trascina la cartella
+**`public`** nel riquadro *"Drag and drop your project output folder here"*. Ogni pubblicazione costa
+15 crediti sul piano gratuito (300 al mese).
 
 ## Come si aggiunge un comune
 
@@ -35,7 +41,7 @@ In locale non funzionano l'installazione come app (serve https) e l'invio delle 
    L'invio passa da Netlify Forms (gratuito): le foto arrivano nella scheda **Forms** del progetto
    e, se è attiva la notifica, via email.
 2. Le foto vengono girate a Claude, che converte il calendario e lo aggiunge a `public/calendari.json`.
-3. GitHub aggiorna Netlify, che ripubblica da solo.
+3. Quando ci sono abbastanza novità si pubblica a mano su Netlify (vedi sopra).
 
 Ogni pubblicazione costa 15 crediti sul piano gratuito di Netlify (300 al mese):
 conviene aggiungere più comuni insieme.
