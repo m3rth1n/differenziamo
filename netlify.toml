@@ -1,0 +1,14 @@
+[build]
+  publish = "public"
+  # sito statico: nessuna build (sostituisce il vecchio "npm install" salvato su Netlify)
+  command = "echo Nessuna build: sito statico"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/calendari.json"
+  [headers.values]
+    Cache-Control = "no-cache"
